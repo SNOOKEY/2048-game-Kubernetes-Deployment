@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: numbers-game-deployment
+  labels:
+    app: numbers-game
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: numbers-game
+  template:
+    metadata:
+      labels:
+        app: numbers-game
+    spec:
+      containers:
+        - name: numbers-game-container
+          image: roger437unix/blackicebird2048:latest
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
